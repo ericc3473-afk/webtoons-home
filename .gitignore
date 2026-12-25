@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+webtoons_home/cache/
+webtoons_home/screenshots/
+webtoons_home/*.jsonl
+webtoons_home/tor_runtime/
+tor_runtime/
+*.log

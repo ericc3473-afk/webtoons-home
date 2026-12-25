@@ -1,0 +1,12 @@
+{
+  "ogads_api_key": "",
+  "offers_endpoint": "https://appcomplete.org/api/v2",
+  "site_url": "http://127.0.0.1:8080/",
+  "offers_required": 1,
+  "offer_limit": 0,
+  "ctype": "auto",
+  "postback_token": "",
+  "strict_ip_match": true,
+  "recheck_ms": 4000,
+  "session_ttl_minutes": 120
+}

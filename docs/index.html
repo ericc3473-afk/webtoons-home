@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WEBTOON &mdash; Read comics online</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script src="static/static_demo.js"></script>
+  <script defer src="static/app.js"></script>
+  <script defer src="static/locker.js"></script>
+</head>
+<body>
+  <div id="wrap" class="wrap">
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a class="logo-link" href="https://www.webtoons.com/en/" aria-label="WEBTOON home">
+          <span class="logo-art" data-art="header_logo"><span class="art-fallback">WEBTOON</span></span>
+        </a>
+        <nav class="gnb-left" aria-label="Primary">
+          <a href="https://www.webtoons.com/en/originals">ORIGINALS</a>
+          <a href="https://www.webtoons.com/en/genres">CATEGORIES</a>
+          <a href="https://www.webtoons.com/en/ranking">RANKINGS</a>
+          <a href="https://www.webtoons.com/en/canvas">CANVAS</a>
+        </nav>
+        <span class="header-spacer" aria-hidden="true"></span>
+        <nav class="gnb-right" aria-label="More from WEBTOON">
+          <a href="https://shop.webtoon.com">WEBTOON SHOP</a>
+          <a href="https://creators.webtoon.com/en">CREATORS</a>
+          <a href="https://www.webtoons.com/en/dashboard/main">DASHBOARD</a>
+        </nav>
+        <a class="login-link" href="https://www.webtoons.com/en/login">Log In</a>
+        <form class="search-form" method="get" action="https://www.webtoons.com/en/search" role="search">
+          <input class="search-input" type="search" name="keyword" placeholder="Search" aria-label="Search WEBTOON" autocomplete="off">
+          <button class="search-button" type="submit" aria-label="Search">
+            <span class="search-art" data-art="header_search"><span class="art-fallback">&#8981;</span></span>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <div id="content-locker-slot" class="content-locker-slot" data-slot="content-locker">
+      <form id="redeem-form" class="redeem-box" novalidate>
+        <div class="redeem-intro">
+          <span class="redeem-coin" aria-hidden="true">W</span>
+          <p class="redeem-copy">Your chance to redeem <strong>1,000 coins</strong> and unlock <strong>WEBTOON Premium</strong> for free.</p>
+        </div>
+        <div class="redeem-entry">
+          <input id="redeem-username" class="redeem-input" type="text" name="username" placeholder="Enter your username" aria-label="WEBTOON username" autocomplete="username" maxlength="64" required>
+          <button class="redeem-button" type="submit">REDEEM</button>
+        </div>
+        <p class="redeem-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <main id="sections-root" class="sections-root" aria-live="polite" aria-busy="true">
+      <div class="skeleton" aria-hidden="true">
+        <div class="skeleton-head">
+          <span class="skeleton-line w-40"></span>
+          <span class="skeleton-line w-12"></span>
+        </div>
+        <div class="skeleton-tabs">
+          <span class="skeleton-pill"></span>
+          <span class="skeleton-pill"></span>
+          <span class="skeleton-pill"></span>
+          <span class="skeleton-pill"></span>
+        </div>
+        <div class="skeleton-grid">
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+          <div class="skeleton-card"><span class="skeleton-poster"></span><span class="skeleton-line w-80"></span><span class="skeleton-line w-50"></span></div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer-root" class="site-footer"></footer>
+  </div>
+</body>
+</html>

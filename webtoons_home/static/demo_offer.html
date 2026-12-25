@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Complete this offer &mdash; WEBTOON</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="wt-demo-page">
+  <main class="wt-demo-shell">
+    <div class="wt-demo-card">
+      <div class="wt-demo-brand"><span class="wt-demo-logo" aria-hidden="true">W</span><span class="wt-demo-wordmark">WEBTOON</span></div>
+      <h1 class="wt-demo-title">Complete this offer</h1>
+      <p class="wt-demo-copy">This page simulates an offer partner's completion page. In demo mode, pressing the button below confirms the offer for the locker window you opened.</p>
+      <button id="finish-offer" class="wt-demo-button" type="button">I Finished the Offer</button>
+      <p id="demo-status" class="wt-demo-status" role="status" aria-live="polite"></p>
+      <p class="wt-demo-note">Keep this page open until the locker shows your reward.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      var params = new URLSearchParams(window.location.search);
+      var session = params.get("session") || "";
+      var offerId = params.get("offer_id") || "";
+      var button = document.getElementById("finish-offer");
+      var status = document.getElementById("demo-status");
+      var title = document.querySelector(".wt-demo-title");
+      var copy = document.querySelector(".wt-demo-copy");
+
+      button.addEventListener("click", function () {
+        button.disabled = true;
+        status.classList.remove("is-error");
+        status.textContent = "Confirming\u2026";
+        fetch("/api/locker/demo-complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ session: session, offer_id: offerId }),
+        })
+          .then(function (response) {
+            return response.json().then(
+              function (payload) {
+                return { ok: response.ok, payload: payload };
+              },
+              function () {
+                return { ok: false, payload: null };
+              }
+            );
+          })
+          .then(function (result) {
+            if (result.ok && result.payload && result.payload.ok === true) {
+              title.textContent = "Thanks! You can close this tab and return to WEBTOON.";
+              copy.textContent = result.payload.complete
+                ? "Your offer was verified. Return to the locker window to claim your 1,000 coins."
+                : "Offer recorded. Complete any remaining offers in the locker window to unlock.";
+              button.hidden = true;
+              status.textContent = "";
+            } else {
+              button.disabled = false;
+              status.textContent = "We couldn't confirm that offer. Please try again.";
+              status.classList.add("is-error");
+            }
+          })
+          .catch(function () {
+            button.disabled = false;
+            status.textContent = "Couldn't reach the server. Check your connection and try again.";
+            status.classList.add("is-error");
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
