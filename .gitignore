@@ -9,3 +9,5 @@ webtoons_home/*.jsonl
 webtoons_home/tor_runtime/
 tor_runtime/
 *.log
+ogads_key.local.txt
+.env
