@@ -285,6 +285,11 @@ paths that work under the `/webtoons-home/` subpath, and
 is `static/demo_offer.html`). No usernames are recorded, no API key or live
 offer data is present, and no real OGAds offers are involved.
 
+In the Pages demo, START always opens the demo offer page in a new tab (even on
+phones) so the locker stays open and keeps polling while the offer is
+completed. The Python app keeps its own responsive behavior (new tab on
+desktop, same tab at `<= 720px`).
+
 Rebuild it after changing the homepage fixture or static UI:
 
 ```bash

@@ -296,6 +296,11 @@
       var offerId = url.searchParams.get("offer_id") || "";
       if (!sid || !offerId) return;
       recordClick(sid, offerId);
+      // Keep the locker tab alive while the offer is completed. On phones
+      // locker.js leaves target unset (same-tab); navigating away would lose
+      // the modal and its poll, so the static demo always opens a new tab.
+      if (!link.getAttribute("target")) link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener nofollow");
       var demoUrl = new URL("static/demo_offer.html", window.location.href);
       demoUrl.searchParams.set("session", sid);
       demoUrl.searchParams.set("offer_id", offerId);
